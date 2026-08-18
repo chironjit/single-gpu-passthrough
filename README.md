@@ -1,3 +1,5 @@
+
+
 # Single GPU Passthrough (for Nvidia GPUs)
 
 Passing through your main GPU from your Linux host into a Windows 10 VM
@@ -64,7 +66,7 @@ The following is my hardware setup:
   RAM :           32GB
   Main Storage:   1TB P1 NVME SSD
   Host Storage:   500GB BX500 Sata SSD
-  GPU:            NVidia GTX 1070 8GB
+  GPU:       	     NVidia GTX 1070 8GB
 ```
 
 Monitor:
@@ -292,7 +294,7 @@ The output should be as follows:
 └── qemu.d
     └── win10
         ├── prepare
-        │   └── begin
+        │   └── begin
         └── release
             └── end
 ```
@@ -363,7 +365,7 @@ modprobe -r vfio
 
 Save using **Ctrl + O**. As before name the file with something ending with .sh. I have named mine `rebind.sh`.
 Exit Nano using **Ctrl + X**
-Convert `end.sh` into executable using `sudo chmod +x rebind.sh`
+Convert `rebind.sh` into executable using `sudo chmod +x rebind.sh`
 
 Check that your folder and files are in the following order:
 ```tree /etc/libvirt/hooks```
@@ -375,8 +377,8 @@ Check that your folder and files are in the following order:
 └── qemu.d
     └── win10
         ├── prepare
-        │   └── begin
-        │       └── unbind.sh
+        │   └── begin
+        │       └── unbind.sh
         └── release
             └── end
                 └── rebind.sh
